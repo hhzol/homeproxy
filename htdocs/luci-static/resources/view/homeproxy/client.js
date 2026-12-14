@@ -548,7 +548,7 @@ return view.extend({
 		let m, s, o, ss, so;
 
 		let features = data[1],
-		    hosts = data[2]?.hosts;
+		    hosts = data[2];
 
 
 		// 创建 HomeProxy Map
