@@ -570,21 +570,24 @@ function parse_uri(uri) {
 }
 
 function main() {
-	let result = system('pgrep -x sing-box');
-	let need_restart = false;
-	if (result == 0) {
-		if (via_proxy == '1') {
-			need_restart = true;
-		} else {
-			log('Stopping service...');
-			service_action('stop');
-		}
-	} else {
-		if (via_proxy == '1') {
-		log('WARNING: Sing-box is NOT running. Subscription will be updated without proxy.');
-		}
-	}
+    let result = system('pgrep -x sing-box');
+    let need_restart = false;
+    let service_stopped = false;
 
+    if (result == 0) {
+        if (via_proxy == '1') {
+            need_restart = true;
+        } else {
+            log('Stopping service...');
+            service_action('stop');
+            service_stopped = true;
+        }
+    } else {
+        if (via_proxy == '1') {
+            log('WARNING: Sing-box is NOT running. Subscription will be updated without proxy.');
+        }
+    }
+	
 	for (let url in subscription_urls) {
 		url = replace(url, /#.*$/, '');
 		const groupHash = md5(url);
@@ -648,7 +651,7 @@ function main() {
 	if (isEmpty(new_nodes)) {
 		log('Failed to update subscriptions: no valid node found.');
 
-		if (via_proxy !== '1') {
+		if (service_stopped) {
 			log('Starting service...');
 			service_action('start');
 		}
