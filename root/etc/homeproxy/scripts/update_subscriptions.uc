@@ -792,7 +792,10 @@ function main() {
 		log('Reloading service...');
 		service_action('stop');
 		service_action('start');
-	}
+    } else if (service_stopped) {
+        log('Starting service...');
+        service_action('start');
+    }
 
 	log(sprintf('%s nodes added, %s updated, %s removed.', added, updated, removed));
 	log('Successfully updated subscriptions.');
